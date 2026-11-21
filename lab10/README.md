@@ -1,4 +1,4 @@
----
+cd---
 layout: default
 title: Lab 10
 nav_order: 11
@@ -117,15 +117,22 @@ using its two endpoint labels.
 
 | Vertex removed | Edge added | `key[D]` | `key[E]` |
 |---|---|---|---|
-| `B` | TODO | TODO | TODO |
-| `C` | TODO | TODO | TODO |
-| `D` | TODO | TODO | TODO |
+| `B` | B-C | 4 | ∞ |
+| `C` | C-E | 4 | 6 |
+| `D` | B-D | 4 | 6 |
 
 1. Which vertex becomes `C`'s parent, and what causes the change? 
-
+B becomes C's parent because the edge B-C has weight 1, which is smaller 
+than the original A-C edge weight of 3 
 
 2. After removing `E`, what are the tree's four edges and total weight? 
 
+A-B = 2
+B-C = 1
+B-D = 4
+C-E = 6 
+
+2 + 1 + 4 + 6 = 13 
 
 
 ### 1.2 Implementation
@@ -199,12 +206,13 @@ after each check, including checks that leave them unchanged.
 
 | Edge checked | Candidate | Distance of `v` | Parent of `v` |
 |---|---|---|---|
-| `B -> C` | TODO | TODO | TODO |
-| `C -> D` | TODO | TODO | TODO |
-| `C -> E` | TODO | TODO | TODO |
-| `D -> E` | TODO | TODO | TODO |
+| `B -> C` | 3 | 3 | A |
+| `C -> D` | 8 | 6 | B |
+| `C -> E` | 9 | 9 | C |
+| `D -> E` | 13 | 9 | C |
 
 Give the final distance array and the shortest path from `A` to `E`:
+[0, 2, 3, 6, 9]
 
  **TODO**
 
@@ -223,11 +231,21 @@ undirected graphs, including graphs with unreachable vertices.
    `C`'s parent under each algorithm? What quantity does each algorithm
    minimize? 
 
+   Prim's algorithm : C's parent is B.
+   Djikstra's algorithm : C's parent is A
+
+   Prim minimizes the total weight of the minimum spanning tree connecting all vertices 
+   Djisktra minimizes the shortest-path distance from a source vertex to every other 
+   reachable vertex. 
+
 
 2. Consider the directed edges `S -> A: 2`, `S -> B: 5`, and `B -> A: -4`.
    Starting from `S`, which distance does Dijkstra finalize too early?
    Give the actual shortest distance and explain why the negative edge
    causes a problem.
+
+   Djikstra finalizes A's distance too early , it incorrectly finalizes A at 2 instead of the actual shortest distance of 1. The negative edge causes this problem because a path through a vertex with a larger 
+   current distance can later produce a shorter route to a vertex that djikstra has already finalized. 
 
 
 3. Let `V` and `E` be the numbers of vertices and edges. For the provided
@@ -237,6 +255,22 @@ undirected graphs, including graphs with unreachable vertices.
    auxiliary space bounds. Exclude the input graph from space. What is
    the time bound if finding the minimum instead scans an unsorted array
    of vertices?
+
+   Operation          | Prim         | Djisktra     |
+   --------------------------------------------------
+   Queue construction | O(v)         | O(v)         |
+   Removals           | at most V    | at most V    |
+   Possible decreases | at most O(E) | at most O(E) |
+   Membership checks  | O(E)         | O(E)         |
+
+   Total O((V+E)logV) worst case 
+   auxilary space bounds : O(V)
+
+   if you use unsorted array : at most V removals, V * O(V) = O(V^2)
+   edge processing adds O(E)
+
+   O(V^2 + E), or O(V^2) for both algorithms 
+
 
 
 ---
